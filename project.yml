@@ -1,0 +1,32 @@
+name: BlackGuard
+options:
+  bundleIdPrefix: com.example.blackguard
+  deploymentTarget:
+    iOS: "16.0"
+packages:
+  Firebase:
+    url: https://github.com/firebase/firebase-ios-sdk
+    from: 11.0.0
+targets:
+  BlackGuardParent:
+    type: application
+    platform: iOS
+    sources:
+      - Sources
+    resources:
+      - Resources
+    settings:
+      base:
+        PRODUCT_com.example.blackguard.parentENTIFIER: com.example.blackguard.parent
+        INFOPLIST_KEY_CFBundleDisplayName: BlackGuard Parent
+        INFOPLIST_KEY_BG_parent: parent
+        INFOPLIST_KEY_NSLocationWhenInUseUsageDescription: "BlackGuard shares your location with the family member you have paired with."
+        INFOPLIST_KEY_NSLocationAlwaysAndWhenInUseUsageDescription: "Allow background location sharing while you have enabled family sharing."
+        INFOPLIST_KEY_UIBackgroundModes:
+          - location
+        SWIFT_VERSION: 5.0
+    dependencies:
+      - package: Firebase
+        product: FirebaseAuth
+      - package: Firebase
+        product: FirebaseFunctions
