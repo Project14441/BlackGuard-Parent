@@ -1,0 +1,40 @@
+name: Build BlackGuard Parent
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-14
+
+    steps:
+      - name: Download source
+        uses: actions/checkout@v4
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Generate Xcode project
+        run: xcodegen generate
+
+      - name: Build Parent
+        run: |
+          xcodebuild \
+            -project BlackGuard.xcodeproj \
+            -scheme BlackGuardParent \
+            -sdk iphoneos \
+            -configuration Release \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO
+
+      - name: Package IPA
+        run: |
+          mkdir -p Payload
+          cp -R build/Build/Products/Release-iphoneos/BlackGuardParent.app Payload/
+          zip -r BlackGuard-Parent.ipa Payload
+
+      - name: Upload IPA
+        uses: actions/upload-artifact@v4
+        with:
+          name: BlackGuard-Parent-IPA
+          path: BlackGuard-Parent.ipa
